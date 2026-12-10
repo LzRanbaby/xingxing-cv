@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>兴兴 · 海南椰奶国际集团 | xingxing.cv</title>
+<meta name="description" content="兴兴，海南椰奶国际集团创始人兼品牌主理人。把海岛的味道，带到世界各地。">
+<style>
+  :root{
+    --cream:#FFFFFF;
+    --cocoa:#5A3E2B;
+    --ink:#2E2118;
+    --body:#4A3423;
+    --dim:rgba(74,52,35,.66);
+    --faint:rgba(74,52,35,.42);
+    --teal:#2BB6A3;
+    --teal-deep:#0E7C6F;
+    --orange:#FF9A5A;
+    --sky:#5EA8E8;
+    --line:rgba(255,255,255,.65);
+    --glass:linear-gradient(155deg, rgba(255,255,255,.38), rgba(255,255,255,.24) 55%, rgba(255,255,255,.32));
+    --shadow:0 24px 48px rgba(90,62,43,.12), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans SC",sans-serif;
+    color:var(--body); background:var(--cream); min-height:100vh; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased; line-height:1.7;
+  }
+  h1,h2,h3{color:var(--ink); line-height:1.25; letter-spacing:.01em}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:2px; border-radius:8px}
+
+  /* 背景：奶白底 + 四色柔焦光斑，缓慢流动 */
+  .bg{position:fixed; inset:0; z-index:-2; overflow:hidden; background:var(--cream)}
+  .blob{position:absolute; border-radius:50%; filter:blur(90px); will-change:transform,border-radius}
+  .b1{width:60vw;height:60vw;left:-16vw;top:-18vw;background:rgba(255,154,90,.22);animation:drift1 34s ease-in-out infinite alternate,morph 20s ease-in-out infinite alternate}
+  .b2{width:52vw;height:52vw;right:-14vw;top:30vh;background:rgba(43,182,163,.2);animation:drift2 40s ease-in-out infinite alternate,morph 24s ease-in-out infinite alternate-reverse}
+  .b3{width:46vw;height:46vw;left:8vw;bottom:-22vh;background:rgba(94,168,232,.2);animation:drift1 46s ease-in-out infinite alternate-reverse,morph 28s ease-in-out infinite alternate}
+  .b4{width:34vw;height:34vw;right:22vw;bottom:-8vh;background:rgba(90,62,43,.1);animation:drift2 38s ease-in-out infinite alternate,morph 22s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translate(5vw,4vh) scale(1.06)}}
+  @keyframes drift2{to{transform:translate(-5vw,6vh) scale(.95)}}
+  @keyframes morph{0%,100%{border-radius:50%}33%{border-radius:58% 42% 55% 45%}66%{border-radius:45% 55% 48% 52%}}
+  .bg::after{content:""; position:absolute; inset:0;
+    background:radial-gradient(rgba(90,62,43,.05) 1px, transparent 1px); background-size:26px 26px}
+  /* 抽象装饰：椰子、棕榈叶、海浪 */
+  .deco{position:absolute; opacity:.5; filter:blur(1px); pointer-events:none}
+
+  /* 玻璃：所有面板共用 */
+  .glass{
+    position:relative;
+    background:var(--glass);
+    border:1px solid var(--line);
+    border-radius:28px;
+    backdrop-filter:blur(24px) saturate(180%);
+    -webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .glass::before{content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(420px 180px at var(--mx,50%) -60px, rgba(255,255,255,.55), transparent 65%)}
+  .glass::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(180deg, rgba(255,255,255,.32), transparent 28%, transparent 72%, rgba(255,255,255,.16))}
+  .glass > *{position:relative; z-index:1}
+  /* 真实液态玻璃：WebGL 折射画布，盖在 CSS 玻璃底之上、内容之下 */
+  .glass .lg-canvas, .nav .lg-canvas{position:absolute; inset:0; z-index:0; pointer-events:none; width:100%; height:100%}
+  .nav > *:not(.lg-canvas){position:relative; z-index:1}
+  .lg-on .glass, .lg-on .nav{backdrop-filter:none; -webkit-backdrop-filter:none}
+  .lg-on .float{animation:none}
+  /* 点触折射脉冲：从落点扩开的水纹透镜 */
+  .glass .tap-ripple, .btn .tap-ripple, .tag .tap-ripple, .social .tap-ripple, .nav .tap-ripple{
+    position:absolute; z-index:2; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,255,255,.95) 0%, rgba(255,255,255,.5) 35%, rgba(255,255,255,0) 70%);
+    border:1px solid rgba(255,255,255,.85);
+    backdrop-filter:blur(6px) saturate(180%); -webkit-backdrop-filter:blur(6px) saturate(180%);
+    animation:ripple .65s cubic-bezier(.2,0,0,1) forwards}
+  @keyframes ripple{from{transform:scale(.3); opacity:.9} to{transform:scale(1.9); opacity:0}}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .glass,.nav,.nav-menu{backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(255,255,255,.88)}
+  }
+
+  /* 悬浮：4~6 秒，错开相位 */
+  @keyframes floaty{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
+  .float{animation:floaty 5s ease-in-out infinite alternate; animation-delay:var(--fd,0s)}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  section{padding:88px 0 8px}
+  .eyebrow{font-size:12px; font-weight:700; letter-spacing:.28em; color:var(--teal-deep); text-transform:uppercase}
+  .sec-title{font-size:clamp(26px,4.5vw,36px); font-weight:800; margin:12px 0 8px}
+  .sec-sub{color:var(--dim); max-width:560px; font-size:15px}
+  .sec-head{margin-bottom:32px}
+
+  /* 顶部悬浮胶囊导航 */
+  .nav{position:fixed; top:16px; left:16px; right:16px; z-index:50;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    max-width:1080px; margin:0 auto; padding:10px 12px 10px 20px; border-radius:999px;
+    background:var(--glass); border:1px solid var(--line);
+    backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 16px 32px rgba(90,62,43,.14), inset 0 1px 0 rgba(255,255,255,.6); overflow:hidden}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:800; color:var(--ink)}
+  .brand .mark{width:34px; height:34px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(150deg, rgba(43,182,163,.25), rgba(255,154,90,.25));
+    border:1px solid rgba(255,255,255,.8); color:var(--teal-deep)}
+  .brand small{display:block; font-size:10px; font-weight:600; letter-spacing:.22em; color:var(--dim)}
+  .nav-links{display:flex; gap:4px; align-items:center}
+  .nav-links a{font-size:13.5px; font-weight:600; color:var(--dim); text-decoration:none; padding:8px 13px; border-radius:999px; transition:color 150ms ease-out, background 150ms ease-out}
+  @media(hover:hover){ .nav-links a:hover{color:var(--ink); background:rgba(255,255,255,.4)} }
+  .nav-cta{font-size:13px; font-weight:700; color:#fff; text-decoration:none; padding:9px 18px; border-radius:999px;
+    background:linear-gradient(135deg, var(--teal), #1d9c8b); border:1px solid rgba(255,255,255,.5);
+    box-shadow:0 8px 18px rgba(43,182,163,.35), inset 0 1px 0 rgba(255,255,255,.5)}
+  .menu-btn{display:none; appearance:none; cursor:pointer; border:1px solid var(--line); border-radius:999px;
+    background:rgba(255,255,255,.4); color:var(--ink); padding:9px 14px; font-size:13px; font-weight:700}
+  .nav-menu{display:none; position:fixed; top:76px; left:16px; right:16px; z-index:49; padding:10px; border-radius:24px}
+  .nav-menu.open{display:block}
+  .nav-menu a{display:block; padding:13px 16px; border-radius:16px; text-decoration:none; font-weight:600; color:var(--body)}
+  @media(hover:hover){ .nav-menu a:hover{background:rgba(255,255,255,.45)} }
+
+  /* 按钮：全部是玻璃胶囊 */
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:13px 26px; border-radius:999px;
+    font-size:14.5px; font-weight:700; text-decoration:none; cursor:pointer; border:1px solid var(--line);
+    background:var(--glass); backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 12px 24px rgba(90,62,43,.1), inset 0 1px 0 rgba(255,255,255,.6); color:var(--ink);
+    position:relative; overflow:hidden; touch-action:manipulation;
+    transition:transform 280ms cubic-bezier(.2,0,0,1), box-shadow 280ms ease-out}
+  .btn-primary{color:var(--teal-deep); border-color:rgba(43,182,163,.45); background:linear-gradient(155deg, rgba(43,182,163,.16), rgba(255,255,255,.2))}
+  .btn:active{transform:scale(.97)}
+  @media(hover:hover){ .btn:hover{transform:translateY(-2px) scale(1.02); box-shadow:0 18px 32px rgba(90,62,43,.16), inset 0 1px 0 rgba(255,255,255,.6)} }
+
+  /* Hero */
+  .hero{padding:150px 0 40px}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:28px; align-items:center}
+  .hero h1{font-size:clamp(64px,12vw,120px); font-weight:800; letter-spacing:.02em; line-height:1.05}
+  .hero .role{font-size:15px; font-weight:700; letter-spacing:.2em; color:var(--teal-deep); margin:14px 0 6px}
+  .hero .claim{font-size:clamp(18px,2.6vw,22px); color:var(--ink); font-weight:600; margin-bottom:10px}
+  .hero .claim-sub{color:var(--dim); max-width:460px; margin-bottom:28px}
+  .hero-btns{display:flex; gap:12px; flex-wrap:wrap}
+  .bizcard{padding:30px 28px}
+  .bizcard .who{display:flex; align-items:center; gap:14px; margin-bottom:18px}
+  .bizcard .avatar{width:58px; height:58px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:24px; font-weight:800; color:var(--ink);
+    background:linear-gradient(150deg, rgba(255,255,255,.8), rgba(255,255,255,.35));
+    border:1px solid rgba(255,255,255,.9); box-shadow:inset 0 1px 0 #fff, 0 10px 20px rgba(90,62,43,.12)}
+  .bizcard h2{font-size:22px}
+  .bizcard .title{font-size:12.5px; color:var(--dim)}
+  .bizcard ul{list-style:none; display:grid; gap:10px; margin-top:6px}
+  .bizcard li{display:flex; align-items:center; gap:10px; font-size:14px}
+  .bizcard li svg{flex:none; color:var(--teal-deep)}
+  .bizcard li span{color:var(--dim); width:52px; flex:none; font-size:12.5px; letter-spacing:.08em}
+
+  /* 关于 */
+  .about-card{padding:36px 34px; max-width:760px}
+  .about-card p{font-size:16.5px; color:var(--ink); max-width:620px}
+  .tags{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px}
+  .tag{padding:9px 18px; border-radius:999px; font-size:13px; font-weight:700; color:var(--ink); position:relative; overflow:hidden; touch-action:manipulation;
+    background:var(--glass); border:1px solid var(--line);
+    backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 8px 18px rgba(90,62,43,.08), inset 0 1px 0 rgba(255,255,255,.6)}
+
+  /* 业务 */
+  .biz-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .biz-card{padding:28px 26px; transition:transform 280ms cubic-bezier(.2,0,0,1), box-shadow 280ms ease-out}
+  @media(hover:hover){ .biz-card:hover{transform:translateY(-4px) scale(1.02)} }
+  .biz-card .icon{width:46px; height:46px; border-radius:16px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+    background:linear-gradient(150deg, rgba(43,182,163,.2), rgba(255,154,90,.2));
+    border:1px solid rgba(255,255,255,.8); color:var(--teal-deep)}
+  .biz-card h3{font-size:19px; margin-bottom:6px}
+  .biz-card p{font-size:14px; color:var(--dim)}
+  .biz-card .data{margin-top:16px; padding-top:14px; border-top:1px solid rgba(90,62,43,.1);
+    display:flex; align-items:baseline; gap:8px}
+  .biz-card .data b{font-size:22px; font-weight:800; color:var(--orange)}
+  .biz-card .data span{font-size:13px; font-weight:600; color:var(--dim)}
+
+  /* 历程：横向时间轴 */
+  .timeline{display:flex; gap:16px; overflow-x:auto; padding:10px 4px 22px; scroll-snap-type:x mandatory; scrollbar-width:thin}
+  .tl-node{flex:0 0 240px; scroll-snap-align:start; padding:24px 22px}
+  .tl-node .year{font-size:26px; font-weight:800; color:var(--teal-deep); letter-spacing:.04em}
+  .tl-node h3{font-size:16.5px; margin:8px 0 6px}
+  .tl-node p{font-size:13.5px; color:var(--dim)}
+  .tl-node .dot{width:12px; height:12px; border-radius:50%; margin-bottom:14px;
+    background:var(--orange); border:2px solid #fff; box-shadow:0 0 0 3px rgba(255,154,90,.3)}
+
+  /* 合作 */
+  .partner-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  .partner-card{padding:26px 24px; text-align:left}
+  .partner-card h3{font-size:17px; margin-bottom:6px}
+  .partner-card p{font-size:13.5px; color:var(--dim)}
+  .partner-card .meta{margin-top:14px; font-size:12.5px; font-weight:700; color:var(--teal-deep)}
+
+  /* 联系 */
+  .contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:16px; align-items:start}
+  .contact-info{padding:30px 28px}
+  .contact-info h3{font-size:19px; margin-bottom:14px}
+  .contact-info ul{list-style:none; display:grid; gap:12px}
+  .contact-info li{display:flex; align-items:flex-start; gap:10px; font-size:14px}
+  .contact-info li svg{flex:none; margin-top:3px; color:var(--teal-deep)}
+  .contact-info li span{color:var(--dim); width:52px; flex:none; font-size:12.5px}
+  .socials{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap}
+  .social{display:inline-flex; align-items:center; gap:7px; padding:9px 15px; border-radius:999px; text-decoration:none;
+    font-size:13px; font-weight:700; color:var(--ink); background:var(--glass); border:1px solid var(--line);
+    backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:0 8px 18px rgba(90,62,43,.08), inset 0 1px 0 rgba(255,255,255,.6);
+    position:relative; overflow:hidden; touch-action:manipulation;
+    transition:transform 280ms cubic-bezier(.2,0,0,1)}
+  @media(hover:hover){ .social:hover{transform:translateY(-2px) scale(1.02)} }
+  .form-card{padding:30px 28px}
+  .form-card h3{font-size:19px; margin-bottom:18px}
+  .field{margin-bottom:16px}
+  .field label{display:block; font-size:13px; font-weight:700; color:var(--ink); margin-bottom:7px}
+  .field input,.field textarea{width:100%; padding:13px 15px; border-radius:16px; font:inherit; font-size:14.5px; color:var(--ink);
+    background:rgba(255,255,255,.5); border:1px solid rgba(255,255,255,.75); outline:none;
+    transition:border-color 150ms ease-out, box-shadow 150ms ease-out}
+  .field textarea{min-height:110px; resize:vertical}
+  .field input:focus,.field textarea:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(43,182,163,.2)}
+
+  footer{padding:56px 0 40px}
+  .footbar{padding:22px 28px; display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap; text-align:center}
+  .footbar .copy{font-size:13px; color:var(--dim)}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1; transform:none}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .biz-grid{grid-template-columns:1fr}
+    .partner-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .nav-links,.nav-cta{display:none}
+    .menu-btn{display:inline-block}
+    section{padding:64px 0 8px}
+    .hero{padding:132px 0 32px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+    .reveal{opacity:1; transform:none}
+    .float{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true">
+  <div class="blob b1" data-depth="14"></div>
+  <div class="blob b2" data-depth="22"></div>
+  <div class="blob b3" data-depth="10"></div>
+  <div class="blob b4" data-depth="18"></div>
+  <!-- 椰子 -->
+  <svg class="deco" style="width:150px; top:16%; right:6%" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="54" r="34" fill="#8A6A4F" opacity=".28"/>
+    <circle cx="38" cy="42" r="10" fill="#fff" opacity=".35"/>
+    <path d="M50 20 Q54 8 66 6" stroke="#5A8A4F" stroke-width="5" stroke-linecap="round" opacity=".4"/>
+  </svg>
+  <!-- 棕榈叶 -->
+  <svg class="deco" style="width:210px; bottom:12%; left:2%" viewBox="0 0 200 90" fill="none">
+    <path d="M6 78 Q60 10 100 12 Q140 14 194 78" stroke="#2BB6A3" stroke-width="7" stroke-linecap="round" opacity=".32"/>
+    <path d="M100 12 L100 78" stroke="#2BB6A3" stroke-width="4" stroke-linecap="round" opacity=".3"/>
+    <path d="M40 46 L70 30 M160 46 L130 30 M60 62 L86 48 M140 62 L114 48" stroke="#2BB6A3" stroke-width="4" stroke-linecap="round" opacity=".28"/>
+  </svg>
+  <!-- 海浪 -->
+  <svg class="deco" style="width:280px; top:64%; right:-30px" viewBox="0 0 280 70" fill="none">
+    <path d="M0 35 Q35 10 70 35 T140 35 T210 35 T280 35" stroke="#5EA8E8" stroke-width="8" stroke-linecap="round" opacity=".3"/>
+    <path d="M0 52 Q35 30 70 52 T140 52 T210 52 T280 52" stroke="#5EA8E8" stroke-width="6" stroke-linecap="round" opacity=".22"/>
+  </svg>
+</div>
+
+<!-- 顶部悬浮胶囊导航 -->
+<header class="nav">
+  <a class="brand" href="#top">
+    <span class="mark" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 6 Q13 3 16 2.5"/></svg>
+    </span>
+    <span>兴兴<small>XINGXING.CV</small></span>
+  </a>
+  <nav class="nav-links" aria-label="主导航">
+    <a href="#about">关于</a>
+    <a href="#business">业务</a>
+    <a href="#timeline">历程</a>
+    <a href="#partners">合作</a>
+    <a href="#contact">联系</a>
+  </nav>
+  <a class="nav-cta" href="#contact">联系我</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navMenu">菜单</button>
+</header>
+<div class="nav-menu glass" id="navMenu">
+  <a href="#about">关于</a>
+  <a href="#business">业务</a>
+  <a href="#timeline">历程</a>
+  <a href="#partners">合作</a>
+  <a href="#contact">联系</a>
+</div>
+
+<main class="wrap" id="top">
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">海南椰奶国际集团 · 创始人</p>
+        <h1>兴兴</h1>
+        <p class="role">创始人兼品牌主理人</p>
+        <p class="claim">把海岛的味道，带到世界各地。</p>
+        <p class="claim-sub">海南本地的椰子，现开现做，做成一杯人人都能喝到的椰奶。从海岛出发，走进全世界的杯子。</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="#contact">联系我
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn" href="#business">了解集团</a>
+        </div>
+      </div>
+      <div class="float" style="--fd:.8s">
+        <div class="glass bizcard">
+          <div class="who">
+            <div class="avatar">兴</div>
+            <div>
+              <h2>兴兴</h2>
+              <p class="title">创始人兼品牌主理人</p>
+            </div>
+          </div>
+          <ul>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg>
+              <span>域名</span> xingxing.cv
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+              <span>邮箱</span> hello@xingxing.cv
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+              <span>电话</span> +852 7078 3772
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>地址</span> 香港中环
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 关于我 -->
+  <section id="about">
+    <div class="float" style="--fd:.3s">
+      <div class="glass about-card reveal">
+        <p class="eyebrow">关于我 · About</p>
+        <h2 class="sec-title">海岛长大的人，做一杯诚实的椰奶</h2>
+        <p>我是兴兴，海南椰奶国际集团的创始人兼品牌主理人。我们只做一件事：把海南本地的椰子，做成全世界都喝得到的椰奶。</p>
+        <div class="tags">
+          <span class="tag">在地取材</span>
+          <span class="tag">新鲜现做</span>
+          <span class="tag">诚信出海</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 集团业务 -->
+  <section id="business">
+    <div class="sec-head reveal">
+      <p class="eyebrow">集团业务 · Business</p>
+      <h2 class="sec-title">四款产品，一颗椰子</h2>
+      <p class="sec-sub">从一颗海南椰子出发，做成四种喝法。</p>
+    </div>
+    <div class="biz-grid">
+      <div class="float" style="--fd:0s">
+        <article class="glass biz-card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 6 Q13 3 16 2.5"/></svg>
+          </div>
+          <h3>原味椰奶</h3>
+          <p>海南本地椰子，现开现做，喝得到椰子的本味。</p>
+          <p class="data"><b>120万</b><span>瓶 · 年销量</span></p>
+        </article>
+      </div>
+      <div class="float" style="--fd:.7s">
+        <article class="glass biz-card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg>
+          </div>
+          <h3>生椰拿铁基底</h3>
+          <p>给咖啡馆的椰香底，冷热都稳，出杯不翻车。</p>
+          <p class="data"><b>300+</b><span>家 · 合作门店</span></p>
+        </article>
+      </div>
+      <div class="float" style="--fd:1.4s">
+        <article class="glass biz-card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z"/></svg>
+          </div>
+          <h3>椰子水</h3>
+          <p>整颗椰子水，轻甜解渴，像刚从树上摘下来。</p>
+          <p class="data"><b>40+</b><span>个 · 覆盖城市</span></p>
+        </article>
+      </div>
+      <div class="float" style="--fd:2.1s">
+        <article class="glass biz-card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg>
+          </div>
+          <h3>海外出口</h3>
+          <p>把海岛的味道带到世界各地，椰奶也能出海。</p>
+          <p class="data"><b>12</b><span>个 · 出口国家</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 发展历程 -->
+  <section id="timeline">
+    <div class="sec-head reveal">
+      <p class="eyebrow">发展历程 · Journey</p>
+      <h2 class="sec-title">从一颗椰子开始</h2>
+      <p class="sec-sub">横向滑动，看看这几步是怎么走过来的。</p>
+    </div>
+    <div class="timeline reveal">
+      <article class="glass tl-node">
+        <div class="dot" aria-hidden="true"></div>
+        <p class="year">2019 年</p>
+        <h3>集团成立</h3>
+        <p>海南椰奶国际集团在海口起步，第一间小作坊开张。</p>
+      </article>
+      <article class="glass tl-node">
+        <div class="dot" aria-hidden="true"></div>
+        <p class="year">2020 年</p>
+        <h3>原味椰奶上市</h3>
+        <p>第一款产品上架，街坊喝到的第一口就是现开的椰子。</p>
+      </article>
+      <article class="glass tl-node">
+        <div class="dot" aria-hidden="true"></div>
+        <p class="year">2021 年</p>
+        <h3>生椰拿铁基底推出</h3>
+        <p>走进咖啡馆，椰香和咖啡第一次认真合作。</p>
+      </article>
+      <article class="glass tl-node">
+        <div class="dot" aria-hidden="true"></div>
+        <p class="year">2022 年</p>
+        <h3>椰子水系列上线</h3>
+        <p>整颗椰子的清甜，装进瓶子里带走。</p>
+      </article>
+      <article class="glass tl-node">
+        <div class="dot" aria-hidden="true"></div>
+        <p class="year">2023 年</p>
+        <h3>海外出口启动</h3>
+        <p>第一次把椰奶运出海岛，海岛的味道开始旅行。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. 媒体与合作 -->
+  <section id="partners">
+    <div class="sec-head reveal">
+      <p class="eyebrow">媒体与合作 · Partners</p>
+      <h2 class="sec-title">欢迎一起来玩</h2>
+      <p class="sec-sub">合作、代理、采访，都从一封邮件开始。</p>
+    </div>
+    <div class="partner-grid">
+      <div class="float" style="--fd:.4s">
+        <article class="glass partner-card reveal">
+          <h3>品牌合作</h3>
+          <p>联名款、定制礼盒、快闪活动，一起做点好玩的。</p>
+          <p class="meta">联名品牌 20+</p>
+        </article>
+      </div>
+      <div class="float" style="--fd:1.1s">
+        <article class="glass partner-card reveal">
+          <h3>渠道代理</h3>
+          <p>便利店、商超、咖啡馆渠道开放中，欢迎区域代理。</p>
+          <p class="meta">覆盖渠道 300+</p>
+        </article>
+      </div>
+      <div class="float" style="--fd:1.8s">
+        <article class="glass partner-card reveal">
+          <h3>媒体采访</h3>
+          <p>想聊聊椰子、海岛和创业？采访邀约请发邮件。</p>
+          <p class="meta">hello@xingxing.cv</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 联系 -->
+  <section id="contact">
+    <div class="sec-head reveal">
+      <p class="eyebrow">联系 · Contact</p>
+      <h2 class="sec-title">来打个招呼</h2>
+      <p class="sec-sub">合作、代理、采访，或者单纯想聊聊椰子，都可以。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="float" style="--fd:.5s">
+        <div class="glass contact-info reveal">
+          <h3>联系方式</h3>
+          <ul>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+              <span>电话</span> +852 7078 3772
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+              <span>邮箱</span> hello@xingxing.cv
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>地址</span> 香港中环
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp</span> +852 7078 3772
+            </li>
+          </ul>
+          <div class="socials">
+            <a class="social" href="#contact" aria-label="微信">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              微信
+            </a>
+            <a class="social" href="#contact" aria-label="WhatsApp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+              WhatsApp
+            </a>
+            <a class="social" href="#contact" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="float" style="--fd:1.2s">
+        <div class="glass form-card reveal">
+          <h3>给我留言</h3>
+          <form id="contactForm" action="#" method="post">
+            <div class="field">
+              <label for="fName">姓名</label>
+              <input id="fName" name="name" type="text" autocomplete="name" placeholder="怎么称呼你？" required>
+            </div>
+            <div class="field">
+              <label for="fEmail">邮箱</label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+            </div>
+            <div class="field">
+              <label for="fMsg">留言</label>
+              <textarea id="fMsg" name="message" placeholder="想合作，还是想聊聊椰子？" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">发送留言
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 页脚 -->
+  <footer>
+    <div class="float" style="--fd:.9s">
+      <div class="glass footbar reveal">
+        <p class="copy">© 2026 海南椰奶国际集团 · xingxing.cv</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  (function(){
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var fine = window.matchMedia("(pointer: fine)").matches;
+
+    /* 玻璃高光跟随鼠标 */
+    if (fine && !reduced){
+      document.querySelectorAll(".glass").forEach(function(el){
+        el.addEventListener("pointermove", function(e){
+          var r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+        });
+      });
+    }
+
+    /* 点触：玻璃折射脉冲 + 按压态 */
+    (function(){
+      document.querySelectorAll(".glass, .btn, .tag, .social, .nav").forEach(function(el){
+        el.addEventListener("pointerdown", function(e){
+          el.classList.add("pressed");
+          var r = el.getBoundingClientRect();
+          var rip = document.createElement("span");
+          rip.className = "tap-ripple";
+          rip.style.left = (e.clientX - r.left) + "px";
+          rip.style.top = (e.clientY - r.top) + "px";
+          el.appendChild(rip);
+          rip.addEventListener("animationend", function(){ rip.remove(); });
+        });
+        ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+          el.addEventListener(ev, function(){ el.classList.remove("pressed"); });
+        });
+      });
+    })();
+
+    /* 入场渐现 */
+    (function(){
+      var io = new IntersectionObserver(function(es){
+        es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+      }, {threshold:.1});
+      document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+    })();
+
+    /* 桌面端背景视差 */
+    if (fine && !reduced){
+      var blobs = document.querySelectorAll("#bg .blob");
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+      window.addEventListener("pointermove", function(e){
+        tx = (e.clientX / window.innerWidth - .5);
+        ty = (e.clientY / window.innerHeight - .5);
+        if (!raf) raf = requestAnimationFrame(tick);
+      }, {passive:true});
+      function tick(){
+        raf = null;
+        cx += (tx - cx) * .06;
+        cy += (ty - cy) * .06;
+        blobs.forEach(function(b){
+          var d = parseFloat(b.getAttribute("data-depth") || "14");
+          b.style.translate = (cx * d) + "px " + (cy * d) + "px";
+        });
+        if (Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001) raf = requestAnimationFrame(tick);
+      }
+    }
+
+    /* 手机端菜单 */
+    var menuBtn = document.getElementById("menuBtn");
+    var navMenu = document.getElementById("navMenu");
+    if (menuBtn && navMenu){
+      menuBtn.addEventListener("click", function(){
+        var open = navMenu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.textContent = open ? "关闭" : "菜单";
+      });
+      navMenu.querySelectorAll("a").forEach(function(a){
+        a.addEventListener("click", function(){
+          navMenu.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.textContent = "菜单";
+        });
+      });
+    }
+
+    /* 表单：真的发邮件 —— 用系统邮件应用写给 hello@xingxing.cv */
+    var form = document.getElementById("contactForm");
+    if (form){
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        var name = document.getElementById("fName").value.trim();
+        var email = document.getElementById("fEmail").value.trim();
+        var msg = document.getElementById("fMsg").value.trim();
+        var subject = "来自 xingxing.cv 的留言" + (name ? " — " + name : "");
+        var body = msg + "\n\n— " + name + (email ? "（" + email + "）" : "");
+        location.href = "mailto:hello@xingxing.cv?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      });
+    }
+  })();
+</script>
+<script>
+/* 真实液态玻璃：一个共享 WebGL 上下文，给每块 .glass / .nav 画折射。
+   做法：把页面背景（四色光斑，实时位置）画进一张离屏画布当纹理，
+   玻璃按边缘弯曲去采样（带色散），再加边缘高光、按压光晕和跟随指针的微光。
+   没有 WebGL 就回落到 CSS 毛玻璃。灵感来自 bilalgursen/liquid-glass 的做法，
+   代码是为这个单文件站手写的，没有复制那个库。 */
+(function(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var glCanvas = document.createElement("canvas");
+  var gl = glCanvas.getContext("webgl2", {antialias:false, depth:false, stencil:false, alpha:true})
+        || glCanvas.getContext("webgl", {antialias:false, depth:false, stencil:false, alpha:true});
+  if (!gl) return;
+
+  var SCALE = Math.min(window.devicePixelRatio || 1, 1.5);
+  var bgCanvas = document.createElement("canvas");
+  var blurCanvas = document.createElement("canvas");
+  var tmpCanvas = document.createElement("canvas");
+  var texSharp = null, texBlur = null, prog = null, loc = {};
+  var surfaces = [];
+  var rafId = 0, lastT = 0, activeUntil = 0;
+
+  /* ---- 背景纹理：按光斑实时位置重画 ---- */
+  function paintBackdrop(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    bgCanvas.width = Math.max(2, Math.round(vw * SCALE));
+    bgCanvas.height = Math.max(2, Math.round(vh * SCALE));
+    var c = bgCanvas.getContext("2d");
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    c.fillStyle = "#FFFFFF";
+    c.fillRect(0, 0, vw, vh);
+    var blobs = document.querySelectorAll("#bg .blob");
+    for (var i = 0; i < blobs.length; i++){
+      var r = blobs[i].getBoundingClientRect();
+      if (r.width < 2) continue;
+      var cs = getComputedStyle(blobs[i]).backgroundColor;
+      var m = /rgba?\(([^)]+)\)/.exec(cs || "");
+      if (!m) continue;
+      var parts = m[1].split(",").map(function(x){ return parseFloat(x); });
+      var a = parts.length > 3 ? parts[3] : 1;
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var rad = r.width / 2 + 90; /* CSS 上光斑还带 90px 模糊，半径补上 */
+      var g = c.createRadialGradient(cx, cy, 0, cx, cy, rad);
+      g.addColorStop(0, "rgba(" + parts[0] + "," + parts[1] + "," + parts[2] + "," + a + ")");
+      g.addColorStop(0.5, "rgba(" + parts[0] + "," + parts[1] + "," + parts[2] + "," + (a * 0.45) + ")");
+      g.addColorStop(1, "rgba(" + parts[0] + "," + parts[1] + "," + parts[2] + ",0)");
+      c.fillStyle = g;
+      c.fillRect(cx - rad, cy - rad, rad * 2, rad * 2);
+    }
+    /* 磨砂用的模糊版：缩到 1/6 再放大，等于一次便宜的高斯模糊 */
+    var sw = Math.max(2, Math.round(bgCanvas.width / 6));
+    var sh = Math.max(2, Math.round(bgCanvas.height / 6));
+    tmpCanvas.width = sw; tmpCanvas.height = sh;
+    var tc = tmpCanvas.getContext("2d");
+    tc.drawImage(bgCanvas, 0, 0, sw, sh);
+    blurCanvas.width = bgCanvas.width; blurCanvas.height = bgCanvas.height;
+    var bc = blurCanvas.getContext("2d");
+    bc.imageSmoothingEnabled = true; bc.imageSmoothingQuality = "high";
+    bc.drawImage(tmpCanvas, 0, 0, blurCanvas.width, blurCanvas.height);
+    uploadTextures();
+  }
+  function bindTex(tex, src){
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  function uploadTextures(){
+    if (!texSharp){ texSharp = gl.createTexture(); texBlur = gl.createTexture(); }
+    bindTex(texSharp, bgCanvas);
+    bindTex(texBlur, blurCanvas);
+  }
+
+  /* ---- 着色器：圆角 SDF + 边缘弯曲 + 色散 + 磨砂 + 边缘光 + 按压光晕 ---- */
+  var VS = "attribute vec2 aPos; varying vec2 vUv;\n" +
+    "void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }";
+  var FS = "precision highp float;\n" +
+    "uniform vec2 uRes, uOffset, uVp;\n" +
+    "uniform float uScale, uRadius, uFrost;\n" +
+    "uniform vec3 uTint;\n" +
+    "uniform vec4 uGlow;\n" +
+    "uniform vec3 uCursor;\n" +
+    "uniform sampler2D uSharp, uBlur;\n" +
+    "varying vec2 vUv;\n" +
+    "vec2 uvOf(vec2 v){ return vec2(clamp(v.x / uVp.x, 0.001, 0.999), 1.0 - clamp(v.y / uVp.y, 0.001, 0.999)); }\n" +
+    "float sdRoundBox(vec2 p, vec2 b, float r){\n" +
+    "  vec2 q = abs(p - b) - (b - r);\n" +
+    "  return length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - r;\n" +
+    "}\n" +
+    "void main(){\n" +
+    "  vec2 size = uRes / uScale;\n" +
+    "  vec2 p = vec2(vUv.x * size.x, (1.0 - vUv.y) * size.y);\n" +
+    "  vec2 b = size * 0.5;\n" +
+    "  float sdf = sdRoundBox(p, b, uRadius);\n" +
+    "  float edge = -sdf;\n" +
+    "  float alpha = 1.0 - smoothstep(0.0, 1.5 / uScale, sdf);\n" +
+    "  float band = min(26.0, min(b.x, b.y) * 0.6);\n" +
+    "  float t = 1.0 - clamp(edge / band, 0.0, 1.0);\n" +
+    "  float bend = 9.0 * pow(t, 1.6);\n" +
+    "  vec2 dir = b - p;\n" +
+    "  float dl = length(dir);\n" +
+    "  dir = dl > 0.001 ? dir / dl : vec2(0.0);\n" +
+    "  vec2 vpR = uOffset + p + dir * bend * 1.12;\n" +
+    "  vec2 vpG = uOffset + p + dir * bend;\n" +
+    "  vec2 vpB = uOffset + p + dir * bend * 0.88;\n" +
+    "  vec3 sharp = vec3(texture2D(uSharp, uvOf(vpR)).r, texture2D(uSharp, uvOf(vpG)).g, texture2D(uSharp, uvOf(vpB)).b);\n" +
+    "  vec3 blur = vec3(texture2D(uBlur, uvOf(vpR)).r, texture2D(uBlur, uvOf(vpG)).g, texture2D(uBlur, uvOf(vpB)).b);\n" +
+    "  vec3 col = mix(sharp, blur, uFrost);\n" +
+    "  col = mix(col, uTint, 0.10);\n" +
+    "  vec2 n = p - b;\n" +
+    "  float nl = length(n);\n" +
+    "  n = nl > 0.001 ? n / nl : vec2(0.0, -1.0);\n" +
+    "  float rim = smoothstep(7.0, 0.0, edge);\n" +
+    "  float lit = 0.5 + 0.5 * dot(n, normalize(vec2(-0.55, -0.83)));\n" +
+    "  col += vec3(1.0) * rim * (0.22 + 0.5 * lit);\n" +
+    "  float sh = smoothstep(12.0, 0.0, edge) * (0.5 + 0.5 * dot(n, normalize(vec2(0.55, 0.83))));\n" +
+    "  col *= 1.0 - 0.09 * sh;\n" +
+    "  float gd = distance(p, uGlow.xy);\n" +
+    "  float g = uGlow.w * exp(-gd * gd / (uGlow.z * uGlow.z));\n" +
+    "  col = mix(col, vec3(1.0), clamp(g, 0.0, 1.0) * 0.85);\n" +
+    "  float cd = distance(p, uCursor.xy);\n" +
+    "  float cl = uCursor.z * exp(-cd * cd / (110.0 * 110.0));\n" +
+    "  col += vec3(1.0) * cl;\n" +
+    "  gl_FragColor = vec4(col * alpha, alpha);\n" +
+    "}";
+  function compile(type, src){
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){
+      gl.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+  function initProgram(){
+    var vs = compile(gl.VERTEX_SHADER, VS);
+    var fs = compile(gl.FRAGMENT_SHADER, FS);
+    if (!vs || !fs) return false;
+    prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    var aPos = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    ["uRes","uOffset","uVp","uScale","uRadius","uFrost","uTint","uGlow","uCursor","uSharp","uBlur"].forEach(function(n){
+      loc[n] = gl.getUniformLocation(prog, n);
+    });
+    gl.uniform1i(loc.uSharp, 0);
+    gl.uniform1i(loc.uBlur, 1);
+    gl.uniform3f(loc.uTint, 1.0, 1.0, 1.0);
+    return true;
+  }
+
+  /* ---- 画一块玻璃 ---- */
+  function renderSurface(s){
+    var r = s.el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return false;
+    if (r.bottom < -40 || r.top > window.innerHeight + 40) return false;
+    var w = Math.round(r.width * SCALE), h = Math.round(r.height * SCALE);
+    var key = w + "x" + h + "|" + Math.round(r.left) + "," + Math.round(r.top) +
+      "|" + s.glow.a.toFixed(3) + "|" + s.cur.a.toFixed(3);
+    if (key === s.last && s.glow.a <= 0.001 && s.cur.a <= 0.001) return false;
+    s.last = key;
+    if (s.cv.width !== w || s.cv.height !== h){ s.cv.width = w; s.cv.height = h; }
+    if (glCanvas.width !== w || glCanvas.height !== h){ glCanvas.width = w; glCanvas.height = h; }
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texSharp);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texBlur);
+    gl.uniform2f(loc.uRes, w, h);
+    gl.uniform2f(loc.uOffset, r.left, r.top);
+    gl.uniform2f(loc.uVp, window.innerWidth, window.innerHeight);
+    gl.uniform1f(loc.uScale, SCALE);
+    gl.uniform1f(loc.uRadius, s.radius);
+    gl.uniform1f(loc.uFrost, s.frost);
+    gl.uniform4f(loc.uGlow, s.glow.x, s.glow.y, s.glow.r, s.glow.a);
+    gl.uniform3f(loc.uCursor, s.cur.x, s.cur.y, s.cur.a);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    s.ctx.clearRect(0, 0, w, h);
+    s.ctx.drawImage(glCanvas, 0, 0);
+    return true;
+  }
+
+  function tick(now){
+    rafId = 0;
+    var dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
+    lastT = now;
+    var any = false;
+    for (var i = 0; i < surfaces.length; i++){
+      var s = surfaces[i];
+      if (s.glow.a > 0.001){
+        s.glow.a *= Math.exp(-dt * 3.2);
+        if (s.glow.a < 0.01) s.glow.a = 0;
+      }
+      if (s.cur.a > 0.001 && !s.curHold){
+        s.cur.a *= Math.exp(-dt * 4);
+        if (s.cur.a < 0.01) s.cur.a = 0;
+      }
+      if (renderSurface(s)) any = true;
+    }
+    if (now < activeUntil || any) rafId = requestAnimationFrame(tick);
+  }
+  function wake(ms){
+    activeUntil = performance.now() + (ms || 1200);
+    if (!rafId){ lastT = performance.now(); rafId = requestAnimationFrame(tick); }
+  }
+
+  /* ---- 启动 ---- */
+  paintBackdrop();
+  if (!initProgram()) return;
+  document.documentElement.classList.add("lg-on");
+  document.querySelectorAll(".glass, .nav").forEach(function(el){
+    var cv = document.createElement("canvas");
+    cv.className = "lg-canvas";
+    cv.setAttribute("aria-hidden", "true");
+    el.insertBefore(cv, el.firstChild);
+    var cs = getComputedStyle(el);
+    var rad = parseFloat(cs.borderTopLeftRadius) || 28;
+    surfaces.push({
+      el: el, cv: cv, ctx: cv.getContext("2d"),
+      frost: el.classList.contains("nav") ? 0.45 : 0.55,
+      radius: rad, glow: {x:0, y:0, r:120, a:0}, cur: {x:0, y:0, a:0, hold:false}, last: ""
+    });
+  });
+  /* 半径按实际尺寸封顶（胶囊导航取半高） */
+  function fixRadii(){
+    surfaces.forEach(function(s){
+      var r = s.el.getBoundingClientRect();
+      var rad = parseFloat(getComputedStyle(s.el).borderTopLeftRadius) || 28;
+      s.radius = Math.min(rad, Math.min(r.width, r.height) / 2);
+    });
+  }
+  fixRadii();
+  surfaces.forEach(function(s){
+    s.el.addEventListener("pointermove", function(e){
+      var r = s.el.getBoundingClientRect();
+      s.cur.x = e.clientX - r.left;
+      s.cur.y = e.clientY - r.top;
+      s.cur.a = 0.10;
+      s.curHold = true;
+      wake(600);
+    }, {passive:true});
+    s.el.addEventListener("pointerleave", function(){ s.curHold = false; wake(800); });
+    s.el.addEventListener("pointerdown", function(e){
+      var r = s.el.getBoundingClientRect();
+      s.glow.x = e.clientX - r.left;
+      s.glow.y = e.clientY - r.top;
+      s.glow.r = Math.max(r.width, r.height) * 0.9;
+      s.glow.a = 1;
+      wake(1500);
+    }, {passive:true});
+  });
+  window.addEventListener("scroll", function(){ wake(800); }, {passive:true});
+  window.addEventListener("resize", function(){
+    paintBackdrop(); fixRadii();
+    surfaces.forEach(function(s){ s.last = ""; });
+    wake(1500);
+  });
+  glCanvas.addEventListener("webglcontextlost", function(e){
+    e.preventDefault();
+    document.documentElement.classList.remove("lg-on");
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  });
+  /* 光斑一直在缓慢漂移，每 4 秒按实时位置重画一次背景纹理 */
+  setInterval(function(){ paintBackdrop(); wake(400); }, 4000);
+  wake(2000);
+})();
+</script>
+
+</body>
+</html>

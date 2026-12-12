@@ -327,7 +327,6 @@
         </dl>
       </aside>
     </div>
-    <div class="lens glass float f2" id="lens" aria-hidden="true"><span>椰</span></div>
   </div>
 
   <!-- 关于我 -->
@@ -758,30 +757,6 @@
   })();
 
 
-  // 英雄透镜拖动，松手缓慢回弹
-  const lens = document.getElementById('lens');
-  if (lens) {
-    let dragging = false, startX = 0, startY = 0, curX = 0, curY = 0;
-    lens.addEventListener('pointerdown', e => {
-      dragging = true;
-      startX = e.clientX - curX; startY = e.clientY - curY;
-      lens.setPointerCapture(e.pointerId);
-      lens.style.transition = 'none';
-    });
-    lens.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      curX = e.clientX - startX; curY = e.clientY - startY;
-      lens.style.transform = `translate(${curX}px,${curY}px)`;
-    });
-    const releaseLens = () => {
-      if (!dragging) return;
-      dragging = false; curX = 0; curY = 0;
-      lens.style.transition = 'transform .9s cubic-bezier(.22,1,.36,1)';
-      lens.style.transform = 'translate(0,0)';
-    };
-    lens.addEventListener('pointerup', releaseLens);
-    lens.addEventListener('pointercancel', releaseLens);
-  }
 
   // 留言：打开访客自己的邮件应用
   document.getElementById('mailForm').addEventListener('submit', e => {

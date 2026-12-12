@@ -457,7 +457,7 @@
         <label>邮箱<input type="email" name="email" autocomplete="email" placeholder="方便我回信"></label>
         <label>留言<textarea name="message" rows="4" placeholder="想聊点什么？"></textarea></label>
         <button type="submit" class="pill pill-main form-btn">发送留言</button>
-        <p class="form-note">点击发送会打开你的邮件应用，确认后再发出。</p>
+        <p class="form-note" id="formNote">留言会直接发送到 hello@xingxing.cv。</p>
       </form>
     </div>
   </section>
@@ -758,16 +758,47 @@
 
 
 
-  // 留言：打开访客自己的邮件应用
-  document.getElementById('mailForm').addEventListener('submit', e => {
+  // 留言：FormSubmit 直接发送，不跳邮件应用
+  document.getElementById('mailForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const f = new FormData(e.target);
+    const form = e.target;
+    const btn = form.querySelector('.form-btn');
+    const note = document.getElementById('formNote');
+    const f = new FormData(form);
     const name = (f.get('name') || '').trim();
     const email = (f.get('email') || '').trim();
     const message = (f.get('message') || '').trim();
-    const subject = encodeURIComponent('来自 xingxing.cv 的留言' + (name ? ' · ' + name : ''));
-    const body = encodeURIComponent(message + '\n\n— ' + name + (email ? '（' + email + '）' : ''));
-    location.href = 'mailto:hello@xingxing.cv?subject=' + subject + '&body=' + body;
+    if (!message) { note.textContent = '先写点留言内容再发送。'; return; }
+    btn.disabled = true;
+    const original = btn.textContent;
+    btn.textContent = '发送中…';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/hello@xingxing.cv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: name || '（未填姓名）',
+          email: email || '（未填邮箱）',
+          message,
+          _subject: '来自 xingxing.cv 的留言' + (name ? ' · ' + name : ''),
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && String(data.success) === 'true') {
+        btn.textContent = '已发送';
+        note.textContent = '留言已发送，我会尽快回复。';
+        form.reset();
+      } else {
+        throw new Error(data.message || res.status);
+      }
+    } catch (err) {
+      btn.textContent = original;
+      note.innerHTML = '发送失败，请直接发邮件到 <a href="mailto:hello@xingxing.cv">hello@xingxing.cv</a>。';
+    } finally {
+      setTimeout(() => { btn.disabled = false; if (btn.textContent === '已发送') btn.textContent = original; }, 2600);
+    }
   });
 </script>
 </body>

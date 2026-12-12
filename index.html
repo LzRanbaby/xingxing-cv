@@ -453,9 +453,8 @@
       </div>
       <form class="form" id="mailForm" data-no-refract>
         <p class="cc-title">给我留言</p>
-        <label>姓名<input type="text" name="name" autocomplete="name" placeholder="怎么称呼你"></label>
-        <label>邮箱<input type="email" name="email" autocomplete="email" placeholder="方便我回信"></label>
         <label>留言<textarea name="message" rows="4" placeholder="想聊点什么？"></textarea></label>
+        <label>联系方式（选填）<textarea name="contact" rows="1" placeholder="邮箱或微信，方便我回你"></textarea></label>
         <button type="submit" class="pill pill-main form-btn">发送留言</button>
         <p class="form-note" id="formNote">填写后点击发送</p>
       </form>
@@ -771,8 +770,7 @@
     const btn = form.querySelector('.form-btn');
     const note = document.getElementById('formNote');
     const f = new FormData(form);
-    const name = (f.get('name') || '').trim();
-    const email = (f.get('email') || '').trim();
+    const contact = (f.get('contact') || '').trim();
     const message = (f.get('message') || '').trim();
     if (!message) { note.textContent = '先写点留言内容再发送。'; return; }
     btn.disabled = true;
@@ -783,10 +781,9 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          name: name || '（未填姓名）',
-          email: email || '（未填邮箱）',
           message,
-          _subject: '来自 xingxing.cv 的留言' + (name ? ' · ' + name : ''),
+          contact: contact || '（未留联系方式）',
+          _subject: '来自 xingxing.cv 的留言',
           _template: 'table',
           _captcha: 'false'
         })
